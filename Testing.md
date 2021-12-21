@@ -46,11 +46,51 @@ If we consider the previous test values:
 
 As a result, the maximum number of combinations are 7*2*15*11 = 2310 test cases.
 
-## Define some test suites using each use
+However, most of the boolean variables(those corresponding to the person), could be seen just as a precondition of our main method(which is to choose the activity) because they are ony used to chek if that person CAN do any activity or, by contrast, he/she must stay at home because it is not safe enough.
+So, if we do not take these variables into account, the number of test cases decreases drastically: 2 * 2 * 15 * 11 = 900.
 
-## Define test suits to achieve pairwaise coverageby using the proposed algorithm in Lectures. You can check the results by means of the software PICT
+As an own decision, I will follow this model where we just test the main method, because i think that the one related to if the person is safe is an independent one so it should be tested isolated.
+
+## Define some test suites using each use
+Model is this way:
+* Test suit X:
+  * Weather(temperature, humidity, precipitation)
+  * Place(capacityProblems)
+As I mentioned before, we only check the method that choose the acivity, so I just suppose that the Person is safe to do any activity. This is, he is healthy, he does not have symptoms, he did not have recent contact with positive, he has a vaccination card and he has passed covid
+
+In **Each use** every interesting value that I selected previously must be used at least in one test case but here I will simplify it in just 5 examples.
+
+* Test suit 1:
+  * Weather(-1, 0.14, true)
+  * Place(true)
+
+* Test suit 2:
+  * Weather(-2147483647, 0.14, false)
+  * Place(false)
+
+* Test suit 3:
+  * Weather(14, 0.15, false)
+  * Place(false)
+
+* Test suit 4:
+  * Weather(16, 0.16, false)
+  * Place(false)
+
+* Test suit 5:
+  * Weather(34, 0.61, false)
+  * Place(false)
+
+To reach each use coverage, we would need to test 17 test cases, so every value would be taken at least once.
+
+## Define test suits to achieve pairwaise coverage by using the proposed algorithm in Lectures. You can check the results by means of the software PICT
+
+In this coverage test cases must visit, at least once, every pair of values of two any parameter. Due to the number of variables, I have made uso of PICT1 and as a result 150 test cases would be needed.
 
 ## For code snippets that include decisions, propose a set of test cases to achieve coverage  of decisions.
+
+To achieve decisions coverage, each decision must be evaluated as true or false at least one.
+As I have modulated the code so each decision of the method to test is subdivided in different methods I will test each one of these methods to obtain a true and a false.
+
 
 ## For code snippets that include decisions, propose test case sets to achieve MC/DC  coverage.
 
