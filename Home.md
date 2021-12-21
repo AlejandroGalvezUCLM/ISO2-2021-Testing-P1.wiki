@@ -1,6 +1,6 @@
 Welcome to the ISO2-2021-Testing-P1 wiki!
 
-The problem proposed is the following:
+# Description of the problem
 
 The aim is to develop an application that generates a recommendation on leisure activities 
 depending on the weather conditions, the state of health of the users and the characteristics of 
