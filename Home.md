@@ -27,3 +27,7 @@ capacity problems.
 * If the weather temperature is above 30 degrees and it is not raining, the 
 recommendation is to go to the beach or to the swimming pool. The swimming pool 
 cannot exceed the allowed capacity.
+
+#Considerations
+
+
