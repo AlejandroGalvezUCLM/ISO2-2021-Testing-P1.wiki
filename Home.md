@@ -28,6 +28,24 @@ capacity problems.
 recommendation is to go to the beach or to the swimming pool. The swimming pool 
 cannot exceed the allowed capacity.
 
-#Considerations
+# What is requested
+
+1. Write, at least the pseudocode of the identified method.
+2. Identify the variables that must be considered to test the method. 
+3. Identify the test values for each one of the variables previously identified, specifying the 
+technique used to obtain each of those values).
+4. Calculate the maximum possible number of test cases that could be generated from the 
+test values.
+5. Define some test suites using each use
+6. Define test suits to achieve pairwaise coverageby using the proposed algorithm in 
+Lectures. You can check the results by means of the software PICT1
+7. For code snippets that include decisions, propose a set of test cases to achieve coverage 
+of decisions.
+8. For code snippets that include decisions, propose test case sets to achieve MC/DC 
+coverage.
+9. Comment on the results of the number of test cases obtained in section 4, 5, and 6, as 
+well as the execution of the oracles: what could be said about the coverage achieved?
+
+
 
 
