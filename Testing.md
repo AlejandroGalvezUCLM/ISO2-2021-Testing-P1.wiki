@@ -80,7 +80,7 @@ In **Each use** every interesting value that I selected previously must be used 
   * Weather(34, 0.61, false)
   * Place(false)
 
-To reach each use coverage, we would need to test 17 test cases, so every value would be taken at least once.
+To reach each use coverage, we would need to test 15 test cases, so every value would be taken at least once.
 
 ## Define test suits to achieve pairwaise coverage by using the proposed algorithm in Lectures. You can check the results by means of the software PICT
 
