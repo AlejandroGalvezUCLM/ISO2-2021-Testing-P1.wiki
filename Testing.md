@@ -1,7 +1,6 @@
-Testing
 
 ## Write, at least the pseudocode of the identified method.
-[Check it here](ISO2-2021-Testing-P1/testing1/src/main/java/A03/testing1/)
+Code uploaded in the main branch. [Check it here](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/tree/main/testing1/src/main/java/A03/testing1)
 
 ## Identify the variables that must be considered to test the method.
 
@@ -86,6 +85,8 @@ To reach each use coverage, we would need to test 15 test cases, so every value 
 ## Define test suits to achieve pairwaise coverage by using the proposed algorithm in Lectures. You can check the results by means of the software PICT
 
 In this coverage test cases must visit, at least once, every pair of values of two any parameter. Due to the number of variables, I have made use of PICT1 and as a result 181 test cases would be needed.
+The solution it is in te file named [pairwaise.txt](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/pairwaise.txt)
+You can check the test values used to generate it in the file named [test_values.txt](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing_values.txt)
 
 ## For code snippets that include decisions, propose a set of test cases to achieve coverage  of decisions.
 
