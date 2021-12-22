@@ -17,10 +17,10 @@ In the program we find these classes with its corresponding attributes:
   * _int temperature_
   * _double humidity_
   * _boolean precipitation_: this variables used to be 3(cloudy, rainy and snowy, but as 
-I realized that they always took the same values in our values, I decided to n joined them in just one so testing will be easier.
+I realized that they always took the same values in our values, I decided to joined them in just one so testing will be easier.
 
 * **Place**:
-  * _boolean capacityProblems_: this variable used to be 1: restrictions and capacityExceeded, but I decided to join them in just one for the same reasons as precipitation.
+  * _boolean capacityProblems_: this variable used to be 2: restrictions and capacityExceeded, but I decided to join them in just one for the same reasons as precipitation.
 
 
 ## Identify the test values for each one of the variables previously identified, specifying the  technique used to obtain each of those values).
