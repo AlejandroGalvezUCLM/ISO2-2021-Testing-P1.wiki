@@ -34,7 +34,7 @@ I realized that they always took the same values in our values, I decided to joi
 | passedCovid           | boolean | [true, false]                           |                                                             |                                                                                                             |                |
 | capacityProblems      | boolean | [true, false]                           |                                                             |                                                                                                             |                |
 | temperature           | int     | (-Inf, 0), [0,15), [15, 35), [35, Inf)  | -2147483648, 0, 15, 35, 2147483647                          | -2147483649, -2147483648, -2147483647, -1, 0, 1, 14, 15, 16, 34, 35, 36, 2147483646, 2147483647, 2147483648 | -99999999999   |
-| humidity              | double  | (-Inf, 0.15), [0.15, 0.60), [0.60, Inf) |-1.7976931348623157E3080.15, 0.60, 1.7976931348623157E308|  -1.7976931348623158E308, -1.7976931348623157E308 -1.7976931348623156E308, 0.14, 0.15, 0.59, 0.60, 0.61, 1.7976931348623156E308, 1.7976931348623157E308, -1.7976931348623158E308                                                |                |
+| humidity              | double  | (-Inf, 0.15), [0.15, 0.60), [0.60, Inf) |-1.7976931348623157E3080.15, 0.60, 1.7976931348623157E308|  -1.7976931348623158E308, -1.7976931348623157E308 -1.7976931348623156E308, 0.14, 0.15, 0.16, 0.59, 0.60, 0.61, 1.7976931348623156E308, 1.7976931348623157E308, -1.7976931348623158E308                                                |                |
 | precipitation         | boolean | [true, false]                           |                                                             |                                                                                                             |                |
 
 ## Calculate the maximum possible number of test cases that could be generated from the  test values.
@@ -42,12 +42,12 @@ I realized that they always took the same values in our values, I decided to joi
 If we consider the previous test values:
 * isHealthy, symptoms, recentContactPositive, vaccinationCard, passedCovid, capacityProblems and precipitation are Boolean, so **7 variables take 2 values**, true or false.
 * temperature: -2147483649, -2147483648, -2147483647, -1, 0, 1, 14, 15, 16, 34, 35, 36, 2147483646, 2147483647, 2147483648. So it can **take 15 values**.
-* humidity: -1.7976931348623158E308, -1.7976931348623157E308 -1.7976931348623156E308, 0.14, 0.15, 0.59, 0.60, 0.61, 1.7976931348623156E308, 1.7976931348623157E308, -1.7976931348623158E308. So it can **take 11 values**.
+* humidity: -1.7976931348623158E308, -1.7976931348623157E308 -1.7976931348623156E308, 0.14, 0.15, 0.16, 0.59, 0.60, 0.61, 1.7976931348623156E308, 1.7976931348623157E308, -1.7976931348623158E308. So it can **take 12 values**.
 
-As a result, the maximum number of combinations are 7*2*15*11 = 2310 test cases.
+As a result, the maximum number of combinations are 7*2*15*12 = 2520 test cases.
 
 However, most of the boolean variables(those corresponding to the person), could be seen just as a precondition of our main method(which is to choose the activity) because they are ony used to chek if that person CAN do any activity or, by contrast, he/she must stay at home because it is not safe enough.
-So, if we do not take these variables into account, the number of test cases decreases drastically: 2 * 2 * 15 * 11 = 900.
+So, if we do not take these variables into account, the number of test cases decreases drastically: 2 * 2 * 15 * 12 = 720.
 
 As an own decision, I will follow this model where we just test the main method, because i think that the one related to if the person is safe is an independent one so it should be tested isolated.
 
