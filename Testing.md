@@ -34,7 +34,7 @@ I realized that they always took the same values in our values, I decided to joi
 | passedCovid           | boolean | [true, false]                           |                                                             |                                                                                                             |                |
 | capacityProblems      | boolean | [true, false]                           |                                                             |                                                                                                             |                |
 | temperature           | int     | (-Inf, 0), [0,15), [15, 35), [35, Inf)  | -2147483648, 0, 15, 35, 2147483647                          | -2147483649, -2147483648, -2147483647, -1, 0, 1, 14, 15, 16, 34, 35, 36, 2147483646, 2147483647, 2147483648 | -99999999999   |
-| humidity              | double  | (-Inf, 0.15), [0.15, 0.60), [0.60, Inf) |-1.7976931348623157E3080.15, 0.60, 1.7976931348623157E308|  -1.7976931348623158E308, -1.7976931348623157E308 -1.7976931348623156E308, 0.14, 0.15, 0.16, 0.59, 0.60, 0.61, 1.7976931348623156E308, 1.7976931348623157E308, -1.7976931348623158E308                                                |                |
+| humidity              | double  | (-Inf, 0.15), [0.15, 0.60), [0.60, Inf) |-1.7976931348623157E3080.15, 0.60, 1.7976931348623157E308|  -1.7976931348623158E308, -1.7976931348623157E308 -1.7976931348623156E308, 0.14, 0.15, 0.16, 0.59, 0.60, 0.61, 1.7976931348623156E308, 1.7976931348623157E308, -1.7976931348623158E308                                                |     0.20           |
 | precipitation         | boolean | [true, false]                           |                                                             |                                                                                                             |                |
 
 ## Calculate the maximum possible number of test cases that could be generated from the  test values.
@@ -42,12 +42,12 @@ I realized that they always took the same values in our values, I decided to joi
 If we consider the previous test values:
 * isHealthy, symptoms, recentContactPositive, vaccinationCard, passedCovid, capacityProblems and precipitation are Boolean, so **7 variables take 2 values**, true or false.
 * temperature: -2147483649, -2147483648, -2147483647, -1, 0, 1, 14, 15, 16, 34, 35, 36, 2147483646, 2147483647, 2147483648. So it can **take 15 values**.
-* humidity: -1.7976931348623158E308, -1.7976931348623157E308 -1.7976931348623156E308, 0.14, 0.15, 0.16, 0.59, 0.60, 0.61, 1.7976931348623156E308, 1.7976931348623157E308, -1.7976931348623158E308. So it can **take 12 values**.
+* humidity: -1.7976931348623158E308, -1.7976931348623157E308 -1.7976931348623156E308, 0.14, 0.15, 0.16, 0.20, 0.59, 0.60, 0.61, 1.7976931348623156E308, 1.7976931348623157E308, -1.7976931348623158E308. So it can **take 13 values**.
 
-As a result, the maximum number of combinations are 7*2*15*12 = 2520 test cases.
+As a result, the maximum number of combinations are 7*2*15*13 = 2730 test cases.
 
 However, most of the boolean variables(those corresponding to the person), could be seen just as a precondition of our main method(which is to choose the activity) because they are ony used to chek if that person CAN do any activity or, by contrast, he/she must stay at home because it is not safe enough.
-So, if we do not take these variables into account, the number of test cases decreases drastically: 2 * 2 * 15 * 12 = 720.
+So, if we do not take these variables into account, the number of test cases decreases drastically: 2 * 2 * 15 * 13 = 780.
 
 As an own decision, I will follow this model where we just test the main method, because i think that the one related to if the person is safe is an independent one so it should be tested isolated.
 
@@ -84,14 +84,74 @@ To reach each use coverage, we would need to test 15 test cases, so every value 
 
 ## Define test suits to achieve pairwaise coverage by using the proposed algorithm in Lectures. You can check the results by means of the software PICT
 
-In this coverage test cases must visit, at least once, every pair of values of two any parameter. Due to the number of variables, I have made uso of PICT1 and as a result 150 test cases would be needed.
+In this coverage test cases must visit, at least once, every pair of values of two any parameter. Due to the number of variables, I have made use of PICT1 and as a result 181 test cases would be needed.
 
 ## For code snippets that include decisions, propose a set of test cases to achieve coverage  of decisions.
 
 To achieve decisions coverage, each decision must be evaluated as true or false at least one.
-As I have modulated the code so each decision of the method to test is subdivided in different methods I will test each one of these methods to obtain a true and a false.
+As I have modulated the code so each decision of the method to test is subdivided in different methods, I will test each one of these methods to obtain a true and a false. So for example testCheckStayHome() is testing the method that contain the decision about staying or not at home.
 
 
 ## For code snippets that include decisions, propose test case sets to achieve MC/DC  coverage.
+To achieve MC/DC coverage every possible value of a conditions must determine the output of the decision at least once. So, I have made some tables for each of the method that contains a decision to do it in the minimum number of test cases.
+* CheckStayHome:
+
+[![check-Stay-Home.png](https://i.postimg.cc/MpmxpNqF/check-Stay-Home.png)](https://postimg.cc/VJv277Sq)
+
+* CheckGoSkiing:
+
+[![check-Go-Skiing.png](https://i.postimg.cc/TwvLmBZv/check-Go-Skiing.png)](https://postimg.cc/hJMtRZD2)
+
+* CheckGoHiking:
+
+[![check-Go-Hiking.png](https://i.postimg.cc/X7XjN4v1/check-Go-Hiking.png)](https://postimg.cc/dLPP4MrG)
+
+* CheckGoSightseeing:
+
+[![Check-Go-Sightseeing.png](https://i.postimg.cc/MG05ckGg/Check-Go-Sightseeing.png)](https://postimg.cc/2q6hJKhx)
+
+* CheckGoBeering:
+
+[![Check-Go-Beering.png](https://i.postimg.cc/kDrRF41s/Check-Go-Beering.png)](https://postimg.cc/kRc57ndR)
+
+* CheckGoSwimming:
+
+[![Check-Go-Swimming.png](https://i.postimg.cc/P5j2drX1/Check-Go-Swimming.png)](https://postimg.cc/GHXkQRsp)
+
+* CheckPersonIsSafe:
+This is the one I mentioned that correspond to a precondition to our main method but I decided to included here even if it is way larger than the rest.
+
+[![check-Is-Safe.png](https://i.postimg.cc/NfDV5HKQ/check-Is-Safe.png)](https://postimg.cc/2VqTt3dt)
 
 ## Comment on the results of the number of test cases obtained in section 4, 5, and 6, as well as the execution of the oracles: what could be said about the coverage achieved?
+
+### Each Use Coverage:
+This is the main method:
+
+[![EU2.png](https://i.postimg.cc/xTvdrPTj/EU2.png)](https://postimg.cc/tYgbWWx8)
+
+And here are its submethods:
+
+[![EU1.png](https://i.postimg.cc/jqJ5cbp7/EU1.png)](https://postimg.cc/NLBBGWfs)
+
+The percentage of coverage is as you can see:
+[![EU3.png](https://i.postimg.cc/xTDdFZQF/EU3.png)](https://postimg.cc/z375y0Vn)
+
+
+The percentage is not 100% because I have only made 5 tests instead of the 15 that woudl be needed to test every value.
+
+
+### Pairwise Coverage:
+This is the main method:
+
+[![PW2.png](https://i.postimg.cc/mZdvPzX3/PW2.png)](https://postimg.cc/mhHXqDGh)
+
+And here are its submethods:
+
+[![PW1.png](https://i.postimg.cc/xC5Wyc02/PW1.png)](https://postimg.cc/cgK9d1g9)
+
+The percentage of coverage is as you can see:
+[![EU3.png](https://i.postimg.cc/xTDdFZQF/EU3.png)](https://postimg.cc/z375y0Vn)
+
+
+The percentage is close to 100% because i have selected those values that can test most of the decisions, however, I have only made 9 tests when 181 were needed to test every pair of values.
