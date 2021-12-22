@@ -135,6 +135,7 @@ And here are its submethods:
 [![EU1.png](https://i.postimg.cc/jqJ5cbp7/EU1.png)](https://postimg.cc/NLBBGWfs)
 
 The percentage of coverage is as you can see:
+
 [![EU3.png](https://i.postimg.cc/xTDdFZQF/EU3.png)](https://postimg.cc/z375y0Vn)
 
 
@@ -151,7 +152,40 @@ And here are its submethods:
 [![PW1.png](https://i.postimg.cc/xC5Wyc02/PW1.png)](https://postimg.cc/cgK9d1g9)
 
 The percentage of coverage is as you can see:
+
 [![EU3.png](https://i.postimg.cc/xTDdFZQF/EU3.png)](https://postimg.cc/z375y0Vn)
 
 
 The percentage is close to 100% because i have selected those values that can test most of the decisions, however, I have only made 9 tests when 181 were needed to test every pair of values.
+
+### Decision Coverage:
+This is the main method:
+
+[![D2.png](https://i.postimg.cc/90pZfHt1/D2.png)](https://postimg.cc/4HYm8M0h)
+
+And here are its submethods:
+
+[![D1.png](https://i.postimg.cc/65MCJwQp/D1.png)](https://postimg.cc/xcbXMwHw)
+
+The percentage of coverage is as you can see:
+
+[![D3.png](https://i.postimg.cc/JhkXkk5s/D3.png)](https://postimg.cc/94cz3zS2)
+
+
+The percentage is 100% as I have evauated every decision as true and false at least once, however, I have not tried that every possible value of a conditions determines the output of the decision at least once and that is why my code is not 100% green. This will be done in the MC/DC Coverage.
+
+### MC/DC Coverage:
+This is the main method:
+
+[![MCDC2.png](https://i.postimg.cc/Z5TZ3tPp/MCDC2.png)](https://postimg.cc/hf3HWY5t)
+
+And here are its submethods:
+
+[![MCDC1.png](https://i.postimg.cc/rpZ8MnrW/MCDC1.png)](https://postimg.cc/XZFMggx7)
+
+The percentage of coverage is as you can see:
+
+[![MCDC3.png](https://i.postimg.cc/8PGVQQ09/MCDC3.png)](https://postimg.cc/QVfz1PsJ)
+
+
+The percentage is 100% as I have evauated that every possible value of a conditions determines the output of the decision at least once.
