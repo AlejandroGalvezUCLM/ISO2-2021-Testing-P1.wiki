@@ -82,7 +82,7 @@ In **Each use** every interesting value that I selected previously must be used 
 
 To reach each use coverage, we would need to test 15 test cases, so every value would be taken at least once.
 
-[Each Use testing here](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing1/src/test/java/A03/testing1/RecommendationTestEachUse.java)
+[Each Use testing here](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing1/src/test/java/A03/testing1/RecommendationEachUseTest.java)
 
 ## Define test suits to achieve pairwaise coverage by using the proposed algorithm in Lectures. You can check the results by means of the software PICT
 
@@ -92,14 +92,14 @@ The solution is in the file named [pairwaise.txt](https://github.com/AlejandroGa
 
 You can check the test values used to generate it in the file named [test_values.txt](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing_values.txt).
 
-[Pairwise testing here](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing1/src/test/java/A03/testing1/RecommendationTestPairwise.java)
+[Pairwise testing here](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing1/src/test/java/A03/testing1/RecommendationPairwiseTest.java)
 
 ## For code snippets that include decisions, propose a set of test cases to achieve coverage  of decisions.
 
 To achieve decisions coverage, each decision must be evaluated as true or false at least one.
 As I have modulated the code so each decision of the method to test is subdivided in different methods, I will test each one of these methods to obtain a true and a false. So for example testCheckStayHome() is testing the method that contain the decision about staying or not at home.
 
-[Decision testing file](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing1/src/test/java/A03/testing1/RecommendationTestDecision.java)
+[Decision testing file](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing1/src/test/java/A03/testing1/RecommendationDecisionTest.java)
 
 
 ## For code snippets that include decisions, propose test case sets to achieve MC/DC  coverage.
@@ -133,7 +133,7 @@ This is the one I mentioned that correspond to a precondition to our main method
 
 [![check-Is-Safe.png](https://i.postimg.cc/NfDV5HKQ/check-Is-Safe.png)](https://postimg.cc/2VqTt3dt)
 
-[MC/DC testing here](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing1/src/test/java/A03/testing1/RecommendationTestMCDC.java)
+[MC/DC testing here](https://github.com/AlejandroGalvezUCLM/ISO2-2021-Testing-P1/blob/main/testing1/src/test/java/A03/testing1/RecommendationMCDCTest.java)
 
 ## Comment on the results of the number of test cases obtained in section 4, 5, and 6, as well as the execution of the oracles: what could be said about the coverage achieved?
 
